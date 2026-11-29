@@ -134,8 +134,10 @@ jobs:
           rm -rf /tmp/kiddin9
           git clone -q --depth 1 --filter=blob:none --sparse \
             https://github.com/kiddin9/op-packages.git /tmp/kiddin9
-          (cd /tmp/kiddin9 && git sparse-checkout set luci-theme-vantage luci-app-vantage)
-          cp -a /tmp/kiddin9/luci-theme-vantage /tmp/kiddin9/luci-app-vantage package/
+          (cd /tmp/kiddin9 && git sparse-checkout set luci-theme-vantage luci-app-vantage luci-app-vantage-traffic)
+          # luci-theme-vantage 依赖 luci-app-vantage-traffic；缺它会在 apk 阶段报 no such package
+          cp -a /tmp/kiddin9/luci-theme-vantage /tmp/kiddin9/luci-app-vantage \
+                /tmp/kiddin9/luci-app-vantage-traffic package/
           rm -rf feeds/luci/themes/luci-theme-argon \
                  feeds/luci/applications/luci-app-argon-config \
                  feeds/luci/themes/luci-theme-bootstrap 2>/dev/null || true
@@ -166,6 +168,7 @@ jobs:
             echo 'CONFIG_PACKAGE_luci-compat=y'
             echo 'CONFIG_PACKAGE_luci-theme-vantage=y'
             echo 'CONFIG_PACKAGE_luci-app-vantage=y'
+            echo 'CONFIG_PACKAGE_luci-app-vantage-traffic=y'
             echo '# CONFIG_PACKAGE_luci-theme-argon is not set'
             echo '# CONFIG_PACKAGE_luci-app-argon-config is not set'
             echo '# CONFIG_PACKAGE_luci-theme-bootstrap is not set'
