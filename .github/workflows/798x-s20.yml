@@ -147,6 +147,7 @@ jobs:
         run: |
           cd openwrt
           rm -f tmp/.packageinfo tmp/.config-package.in
+          make defconfig
           {
             echo 'CONFIG_PACKAGE_luci=y'
             echo 'CONFIG_PACKAGE_luci-compat=y'
