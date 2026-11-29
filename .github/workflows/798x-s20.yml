@@ -260,7 +260,7 @@ jobs:
             - 机型来源：本仓库原生 supergateway_s20l/m/p
             - 主题：luci-theme-vantage（跟随本仓库，已移除 argon/bootstrap）
             - 简体中文界面（LUCI_LANG_zh_Hans + uci-defaults）
-            - 运行记录：${{{{ github.server_url }}}}/${{{{ github.repository }}}}/actions/runs/${{{{ github.run_id }}}}
+            - 运行记录：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           files: out/*
           fail_on_unmatched_files: false
 
